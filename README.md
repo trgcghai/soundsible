@@ -19,8 +19,9 @@ A free, self-hosted music experience with everything baked into a single service
 **Docker** (recommended — Linux, macOS, NAS, Raspberry Pi):
 
 ```bash
-curl -O https://raw.githubusercontent.com/Arzuparreta/soundsible/main/compose.yaml
-docker compose up -d
+git clone https://github.com/Arzuparreta/soundsible.git
+cd soundsible
+docker compose up -d --build
 ```
 
 Then open **<http://localhost:5005/player/>** (or your server's address from any phone or browser on your network).

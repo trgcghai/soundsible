@@ -1,5 +1,5 @@
-# Build override for development and CI. Stacks on top of compose.yaml and
-# replaces the published image with one built from the working tree:
+# Compatibility override for development and CI. The root compose.yaml now
+# builds the working tree by default; existing commands can still use:
 #
 #   docker compose -f compose.yaml -f compose.build.yaml up -d --build
 #

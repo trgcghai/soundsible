@@ -1,15 +1,19 @@
 name: soundsible
 
-# This file pulls a published image. Nothing here builds, so `docker compose
-# up -d` works on a NAS or a Pi that could never compile the Node bundle and
-# the Python wheels itself.
-#
-# To build from your working tree instead, add the override:
-#   docker compose -f compose.yaml -f compose.build.yaml up -d --build
+# Build and run this checkout:
+#   docker compose up -d --build
 
 services:
   soundsible:
-    image: ghcr.io/arzuparreta/soundsible:${SOUNDSIBLE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+      args:
+        SOUNDSIBLE_VERSION: ${SOUNDSIBLE_VERSION:-}
+        VCS_REF: ${VCS_REF:-local}
+    image: soundsible:local
+    pull_policy: never
     restart: unless-stopped
     init: true
     ports:
